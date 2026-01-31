@@ -1,0 +1,113 @@
+<!-- teachers.html (FIXED) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teachers - Sovannaphumi School</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ACCESS CONTROL -->
+<script>
+    const user = JSON.parse(localStorage.getItem("user"));
+    if (!user || (user.role !== "admin" && user.role !== "teacher")) {
+        alert("Access denied! You must be an Admin or Teacher to access this page.");
+        window.location.href = "login.html";
+    }
+</script>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="logo">
+        <img src="images/logo.png" alt="Sovannaphumi School Logo">
+        <span>Sovannaphumi School</span>
+    </div>
+
+    <nav>
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="students.html">Students</a></li>
+            <li><a href="teachers.html" class="active">Teachers</a></li>
+            <li><a href="classes.html">Classes</a></li>
+            <li><a href="attendance.html">Attendance</a></li>
+            <li><a href="exams.html">Exams</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <button id="darkModeBtn" class="dark-toggle">🌙 Dark Mode</button>
+</header>
+
+<!-- MAIN -->
+<main class="container">
+    <h1>Teacher Management</h1>
+
+    <button id="addTeacherBtn">Add New Teacher</button>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Subject</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="teachersTbody">
+            <!-- Example row -->
+            <tr>
+                <td>1</td>
+                <td>Mr. Sok</td>
+                <td>Math</td>
+                <td>
+                    <button class="editBtn">Edit</button>
+                    <button class="deleteBtn">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</main>
+
+<!-- TEACHER MODAL -->
+<div id="teacherFormModal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closeTeacherModal">&times;</span>
+        <h2>Add / Edit Teacher</h2>
+        <form id="teacherForm">
+            <div class="form-group">
+                <label for="teacherId">ID:</label>
+                <input type="number" id="teacherId" name="teacherId" required>
+            </div>
+
+            <div class="form-group">
+                <label for="teacherName">Name:</label>
+                <input type="text" id="teacherName" name="teacherName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="teacherSubject">Subject:</label>
+                <input type="text" id="teacherSubject" name="teacherSubject" required>
+            </div>
+
+            <div class="actions">
+                <button type="submit">Save</button>
+                <button type="button" id="exportTeachersBtn">Export Teachers</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>&copy; 2026 Sovannaphumi School. All rights reserved.</p>
+</footer>
+
+<!-- JS -->
+<script src="js/master.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>

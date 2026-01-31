@@ -1,0 +1,9 @@
+<script>
+    // Check if a user is logged in and is a student
+    const user = JSON.parse(localStorage.getItem("user"));
+
+    if (!user || user.role !== "student") {
+        alert("Access denied! You must be logged in as a student to view this page.");
+        window.location.href = "login.html"; // Redirect to login page instead of home
+    }
+</script>

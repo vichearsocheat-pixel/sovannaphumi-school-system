@@ -1,0 +1,130 @@
+<!-- students.html (FIXED) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students - Sovannaphumi School</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ACCESS CONTROL -->
+<script>
+    const user = JSON.parse(localStorage.getItem("user"));
+    if (!user || (user.role !== "admin" && user.role !== "student")) {
+        alert("Access denied! You must be an Admin or Student to access this page.");
+        window.location.href = "login.html";
+    }
+</script>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="logo">
+        <img src="images/logo.png" alt="Sovannaphumi School Logo">
+        <span>Sovannaphumi School</span>
+    </div>
+
+    <nav>
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="students.html" class="active">Students</a></li>
+            <li><a href="teachers.html">Teachers</a></li>
+            <li><a href="classes.html">Classes</a></li>
+            <li><a href="attendance.html">Attendance</a></li>
+            <li><a href="exams.html">Exams</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <button id="darkModeBtn" class="dark-toggle">🌙 Dark Mode</button>
+</header>
+
+<!-- MAIN -->
+<main class="container">
+    <h1>Student Management</h1>
+
+    <!-- Search -->
+    <div class="form-group">
+        <input type="text" id="studentSearch" placeholder="Search students by name...">
+    </div>
+
+    <!-- Add Student Button -->
+    <button id="addStudentBtn">Add New Student</button>
+
+    <!-- Students Table -->
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th data-key="id">ID</th>
+                <th data-key="name">Name</th>
+                <th data-key="grade">Grade</th>
+                <th data-key="section">Section</th>
+                <th data-key="actions">Actions</th>
+            </tr>
+        </thead>
+        <tbody id="studentsTbody">
+            <!-- Example row -->
+            <tr>
+                <td>1</td>
+                <td>Sokha</td>
+                <td>10</td>
+                <td>A</td>
+                <td>
+                    <button class="editBtn">Edit</button>
+                    <button class="deleteBtn">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <button onclick="window.print()">Print Students Table</button>
+</main>
+
+<!-- STUDENT MODAL -->
+<div id="studentFormModal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closeStudentModal">&times;</span>
+        <h2>Add / Edit Student</h2>
+
+        <form id="studentForm">
+            <div class="form-group">
+                <label for="studentId">ID:</label>
+                <input type="number" id="studentId" name="studentId" required>
+            </div>
+
+            <div class="form-group">
+                <label for="studentName">Name:</label>
+                <input type="text" id="studentName" name="studentName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="studentGrade">Grade:</label>
+                <input type="text" id="studentGrade" name="studentGrade" required>
+            </div>
+
+            <div class="form-group">
+                <label for="studentSection">Section:</label>
+                <input type="text" id="studentSection" name="studentSection" required>
+            </div>
+
+            <div class="actions">
+                <button type="submit">Save</button>
+                <button type="button" id="exportStudentsBtn">Export Students</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>&copy; 2026 Sovannaphumi School. All rights reserved.</p>
+</footer>
+
+<!-- JS -->
+<script src="js/master.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>
